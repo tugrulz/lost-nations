@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>The Lost Nations Bureau</title>
+  <meta name="description" content="A case-file puzzle museum of countries that no longer exist.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Special+Elite&family=Courier+Prime:wght@400;700&family=Caveat:wght@600&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/style.css?v=7">
+  <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Ccircle cx='13' cy='13' r='9' fill='%23f3ead3' stroke='%237a1f1f' stroke-width='3'/%3E%3Cpath d='M20 20l9 9' stroke='%237a1f1f' stroke-width='4' stroke-linecap='round'/%3E%3C/svg%3E">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="#/files" aria-label="The Lost Nations Bureau, home">
+      <svg class="seal" viewBox="0 0 64 64" aria-hidden="true">
+        <circle cx="32" cy="32" r="30" fill="#7a1f1f"/>
+        <circle cx="32" cy="32" r="25" fill="none" stroke="#e9d8a6" stroke-width="1.5" stroke-dasharray="2 2"/>
+        <circle cx="32" cy="32" r="16" fill="#e9d8a6"/>
+        <path d="M16,32 H48 M32,16 V48 M20,24 Q32,30 44,24 M20,40 Q32,34 44,40" stroke="#7a1f1f" stroke-width="1.2" fill="none"/>
+        <ellipse cx="32" cy="32" rx="7" ry="16" fill="none" stroke="#7a1f1f" stroke-width="1.2"/>
+        <circle cx="32" cy="29" r="3.2" fill="#7a1f1f"/><path d="M30.2,30 L29,37 H35 L33.8,30z" fill="#7a1f1f"/>
+      </svg>
+      <span class="brand-text"><b>The Lost Nations Bureau</b><small>Department of Dissolved States &middot; est. by nobody you know</small></span>
+    </a>
+    <div class="status">
+      <div class="meter" title="Case progress">
+        <span class="meter-label">Case progress</span>
+        <span class="meter-track"><span class="meter-fill" id="meter-fill"></span></span>
+        <span class="meter-text" id="meter-text">0 / 0 cases closed</span>
+      </div>
+      <div class="agent">Rank: <b id="rank">Filing Clerk</b></div>
+      <button type="button" class="sound" id="sound-btn" aria-pressed="false">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9h4l5-4v14l-5-4H4z" fill="currentColor"/><path d="M16 8q3 4 0 8M18.5 5.5q5 6.5 0 13" stroke="currentColor" stroke-width="1.8" fill="none"/></svg>
+        <span>Sound off</span>
+      </button>
+    </div>
+    <nav class="nav" aria-label="Bureau sections">
+      <a href="#/files" data-nav="files">Case Files</a>
+      <a href="#/map" data-nav="map">World Map</a>
+      <a href="#/museum" data-nav="museum">Museum Hall</a>
+      <a href="#/timeline" data-nav="timeline">Timeline</a>
+    </nav>
+  </header>
+
+  <main id="view" class="desk" tabindex="-1">
+    <p class="loading">Unlocking the filing cabinet&hellip;</p>
+  </main>
+
+  <footer class="foot">
+    The Lost Nations Bureau is a fictional agency. Facts summarised from Wikipedia (CC BY-SA); map data Natural Earth via world-atlas (public domain). All borders approximate.
+  </footer>
+
+  <div id="modal" class="modal" hidden role="dialog" aria-modal="true" aria-label="Museum exhibit">
+    <div class="modal-inner">
+      <button type="button" class="modal-close" aria-label="Close exhibit">&times;</button>
+      <div class="modal-body"></div>
+    </div>
+  </div>
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="https://cdn.jsdelivr.net/npm/d3@7.9.0/dist/d3.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/topojson-client@3.1.0/dist/topojson-client.min.js"></script>
+  <script src="js/flags.js?v=7"></script>
+  <script src="js/map.js?v=7"></script>
+  <script src="js/puzzles.js?v=7"></script>
+  <script src="js/app.js?v=7"></script>
+</body>
+</html>
