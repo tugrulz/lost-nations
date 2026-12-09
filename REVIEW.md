@@ -1,6 +1,6 @@
 # The Lost Nations Bureau: review notes
 
-Things a human should check before this is shown to anyone. The facts in `data/cases.json` were written from general knowledge and summarised against the linked Wikipedia article for each case. They were **not** re-fetched and checked line by line in this session, so treat every line as "probably right, verify before publishing".
+Things a human should check before this is shown to anyone. In December 2026 every case in `data/cases.json` was fact-checked against the text and infobox wikitext of its English Wikipedia article (fetched via the MediaWiki API), plus a few linked articles (Dissolution of Czechoslovakia, Kingdom of Prussia, Harare, Mali, Ho Chi Minh City, Alcock and Brown, Rumble in the Jungle). See "Fact-check log" below.
 
 ## How to run
 
@@ -45,24 +45,54 @@ Every map in the game is labelled "approximate". The hand-drawn outlines have on
 - **Hidden-object artefacts** are generic icons (coin, stamp, radio...) with era-themed labels. They are not depictions of real objects.
 - **Spot-the-difference** differences are in the decorative map markings, not in the borders.
 
-## Facts to double-check (most uncertain first)
+## Fact-check log (December 2026)
 
-1. **Hatay State currency**: given as "Turkish lira and the French-mandate Syrian pound". Not confident.
-2. **Gran Colombia currency**: given as "Real / peso (Spanish-style silver coinage)". Not confident about the official unit.
-3. **Tibet (1913-1951)**: its status is politically contested. The wording is meant to be neutral ("de facto independence... never widely recognised... remains politically contested"). The user asked for the range 1913-1951; Wikipedia titles the article 1912-1951. The claim that "stamps, coins and banknotes" were issued in this period should be checked (stamps from 1912).
-4. **Czechoslovakia**: "polls suggested many citizens opposed it [the split]". Commonly stated; verify the wording.
-5. **GDR anthem**: lyrics not sung from the early 1970s because of "Deutschland, einig Vaterland". Verify the date.
-6. **Kingdom of Hawaii start year 1795** (Battle of Nu'uanu). Some sources prefer 1810, when Kaua'i submitted.
-7. **Prussia end year 1947** (Allied Control Council Law No. 46, 25 Feb 1947). The kingdom itself ended in 1918.
-8. **Rhodesia end year 1979**: Zimbabwe Rhodesia ended and British control returned in December 1979. Zimbabwe became independent on 18 April 1980.
-9. **Mali Federation**: formed 4 April 1959, independent 20 June 1960, Senegal withdrew 20 August 1960, Republic of Mali proclaimed 22 September 1960.
-10. **Serbia and Montenegro**: referendum 21 May 2006, 55.5% against a 55% threshold, independence declared 3 June 2006. Description of the capital: "Belgrade (some institutions in Podgorica)".
-11. **Newfoundland**: second 1948 referendum, 52.3% for confederation. Joined Canada 31 March 1949.
-12. **Republic of Texas**: admitted 29 December 1845, transfer of power 19 February 1846. Capital "Austin (from 1839)".
-13. **Hatay timeline**: 1921 Treaty of Ankara, 1937 League of Nations arrangement, 1938 proclamation, 29 June 1939 assembly vote.
-14. **Danzig gulden introduced 1923**, and the timeline order "1919 Versailles, 1920 Free City established".
-15. **Ottoman founding "c.1299"**: this is the traditional date.
-16. **Clue text for Austria-Hungary, Prussia and the Ottoman Empire** (`succClue`): a deliberately vague telegram, not a precise count.
+**Checked:** for all 22 cases, the years, capital, currency, how it ended, successor states, curator's note, informant's tip, timeline entries and telegram clues, against the English Wikipedia article and its infobox. Puzzle content that depends on facts was checked too: timeline arrays are all in chronological order, no year is hard-coded in `js/`, and the telegram text is generated from the length of `successors` (unchanged), so it still matches. No successor `iso` ids or map shapes were changed.
+
+**Changed (old -> new):**
+
+| Case | Field | Old -> New |
+|---|---|---|
+| Hatay | currency | Turkish lira and the French-mandate Syrian pound -> Turkish lira (preceded by the Syrian pound) (infobox) |
+| Hatay | ended | now gives 2 Sep 1938 proclamation, the 29 Jun 1939 vote (called rigged), and 7 / 23 Jul 1939 annexation |
+| Gran Colombia | currency | Real / peso (Spanish-style silver coinage) -> Piastre and real (infobox) |
+| Tibet | name / years | 1913 -> 1912 (infobox: 1912, 4 April) |
+| Tibet | currency, region | tangka, srang, paper notes -> skar, srang and tangka (plus notes); Central Asia -> East Asia |
+| Tibet | flagNote, hint | removed unsupported "(from 1916)"; hint now cites the 1913 proclamation rather than a "declaration of independence in 1913" |
+| Czechoslovakia | years | 1918-1992 -> 1918-1993 (infobox: 1 Jan 1993; the article body says 31 Dec 1992, now in `ended`) |
+| Czechoslovakia | fact | "polls suggested many opposed" -> most opposed; a Sept 1992 poll had only 36-37% in favour (Dissolution of Czechoslovakia article) |
+| East Germany | fact | "usually played without words from the early 1970s" -> words no longer sung from the early 1970s until the end of 1989 |
+| Ottoman Empire | years | 1299-1922 -> 1299-1923 (infobox end year). The 1922 sultanate abolition stays in the timeline and `ended` |
+| Prussia | years, official, capital, currency | 1701 -> 1525 (infobox: Duchy of Prussia); Duchy added to `official`; capital Berlin (from 1701; Konigsberg earlier); currency made more exact |
+| Rhodesia | official, ended | removed "briefly Zimbabwe Rhodesia in 1979" from the name; `ended` now mentions Zimbabwe Rhodesia (1 Jun 1979) and British control from Dec 1979. End year 1979 kept (infobox) |
+| Zaire | fact, official | the "country, currency and river all called Zaire" claim could not be sourced; replaced by the authenticite naming policy; `official` notes the 1965-71 DR Congo name |
+| Newfoundland | ended | 52.3% -> "about 52%" (the article says 52 to 48) |
+| UAR | fact, ended, currency | North Yemen "joined it" -> the UAR was in the United Arab States with the Mutawakkilite Kingdom of Yemen; coup date 28 Sep 1961; "no common currency" -> an Arab dinar was planned |
+| Hawaii | fact | "US Congress passed" -> "US Senate passed" (as the article states) |
+| Danzig | currency, ended | Papiermark noted before 1923; "annexed on 1 Sep 1939" -> September 1939, formally incorporated in October; "awarded to Poland" after 1945 |
+| Serbia and Montenegro | capital, currency, ended | no official capital after 2003 (Podgorica had the Supreme Court); German mark until 2002; Serbia's parliament declared independence on 5 Jun 2006 |
+| Tanganyika | source | the old link was not the 1961-64 state; now `Tanganyika_(1961-1964)` |
+| Texas | currency, fact | removed the unsourced "redbacks"; the "claimed Colorado, Kansas, Oklahoma, Wyoming" claim is replaced by the sourced Rio Grande / New Mexico claim |
+
+**Confirmed unchanged:** Yugoslavia, Soviet Union, Austria-Hungary, South Vietnam, Federation of Rhodesia and Nyasaland, Mali Federation, plus the Hawaii start year 1795 (infobox; 1810 is in the timeline), Prussia end year 1947, Rhodesia end year 1979, Mali Federation dates, Serbia and Montenegro referendum figures (21 May 2006, 55.5%), Texas dates and capital (Austin from 1839), Newfoundland dates, Hatay timeline, Danzig 1923 gulden and timeline order, and the Ottoman "c.1299" date (infobox).
+
+**Deliberately not following the infobox** (the case covers a narrower period than the article):
+
+- **Zaire**: the infobox says 1965-1997 (the Mobutu state); the case uses 1971-1997, the period the name Zaire was used.
+- **United Arab Republic**: the infobox says 1958-1971; the case is the Egypt-Syria union, 1958-1961.
+- **Serbia and Montenegro**: the infobox says 1992-2006 (including the FRY); the case is the 2003-2006 State Union, and the Yugoslavia case covers the 1992-2003 FRY.
+- **Yugoslavia**: the infobox start (1 Dec 1918) and end (27 Apr 1992) match.
+
+## Still uncertain
+
+1. **Czechoslovakia end year**: Wikipedia is internally inconsistent (infobox 1993, body text and the Dissolution article 31 Dec 1992). 1993 is used.
+2. **Tibet**: the neutral wording was kept. "Incorporated" is used in the game; the article says "annexed". Check that the Tibet fact and the flag appear in a neutral light for your audience.
+3. **Items not in the fetched Wikipedia article** but confirmed elsewhere: Alcock and Brown (14 Jun 1919, from St. John's), Harare rename (18 Apr 1982), Republic of Mali (22 Sep 1960), Rumble in the Jungle (Kinshasa, 30 Oct 1974), "King in Prussia" until 1772. Others (Belovezha / Alma-Ata dates, Tanzania renaming 29 Oct 1964, Tibet Autonomous Region 1965, Kariba Dam 1955-59, Tanzimat 1839, Gran Colombia and Yugoslav details) are standard but were not re-fetched from separate articles.
+4. **Rhodesia end year** 1979 (infobox: 1 Jun 1979 Zimbabwe Rhodesia). A reader may expect 1980.
+5. **Hawaii start year**: 1795 (infobox); some sources prefer 1810.
+6. **Ottoman end year**: 1923 (infobox) versus 1922 (sultanate abolished).
+7. **Clue text for Austria-Hungary, Prussia and the Ottoman Empire** (`succClue`): deliberately vague telegrams, not precise counts. Still consistent with the facts.
+8. **Flags, shapes and hidden-object labels** are approximations and not fact-checked against the sources.
 
 ## Shortcuts taken
 
